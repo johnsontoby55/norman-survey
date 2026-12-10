@@ -111,6 +111,12 @@ footer a{color:var(--cream)}
 <section class="card">
   <div class="sec-n">01</div><h2>Your Experience</h2>
   <div class="q">
+    <div class="ql">Which best describes you? <span class="req">*</span></div>
+    <div class="chips" id="memStatus"></div>
+    <div class="err" id="err-status"></div>
+  </div>
+  <div class="q" id="backQ" style="display:none"><label for="back">What would bring you back to Koda? <span class="hint">Schedule, price, programming, an injury, anything. We want to know.</span></label><textarea id="back" name="What would bring you back"></textarea></div>
+  <div class="q">
     <div class="ql">Overall, how satisfied are you with Koda? <span class="req">*</span></div>
     <div class="scale" data-name="Overall satisfaction (1-5)" data-min="1" data-max="5" data-required></div>
     <div class="ends"><span>Not satisfied</span><span>Extremely satisfied</span></div>
@@ -243,6 +249,8 @@ function chip(text, cls){const b=document.createElement("button");b.type="button
 function toggle(b,set,val){set.has(val)?set.delete(val):set.add(val);b.setAttribute("aria-pressed",String(set.has(val)));}
 
 ASPECTS.forEach(a=>{const b=chip(a);b.onclick=()=>{toggle(b,state.aspects,a);tick();};$("#aspects").appendChild(b);});
+const STATUSES=["Current member","Member on hold","Former member"];let memStatus="";
+STATUSES.forEach(s=>{const b=chip(s,"red");b.onclick=()=>{memStatus=memStatus===s?"":s;document.querySelectorAll("#memStatus .chip").forEach(x=>x.setAttribute("aria-pressed",String(x.textContent===memStatus)));$("#backQ").style.display=(memStatus&&memStatus!=="Current member")?"block":"none";$("#err-status").textContent="";tick();};$("#memStatus").appendChild(b);});
 
 function coachPicker(wrapSel, reasonsSel, set, max, label, cls){
   const wrap=$(wrapSel), reasons=$(reasonsSel), btns=[];
@@ -304,12 +312,15 @@ $("#survey").addEventListener("submit",async e=>{
   e.preventDefault();
   const f=e.target;
   if(f._honey.value) return;
+  if(!memStatus){$("#err-status").textContent="Please choose one.";$("#err-status").scrollIntoView({behavior:"smooth",block:"center"});return;}
   if(!state.scales["Overall satisfaction (1-5)"]){$("#err-sat").textContent="Please rate your overall satisfaction.";
     $("#err-sat").scrollIntoView({behavior:"smooth",block:"center"});return;}
   $("#err-sat").textContent="";
   const anon=mode==="anon";
   const d={_subject:"Koda Norman Member Survey"+(anon?" (anonymous)":""),_template:"table",_captcha:"false"};
   d["Submitted as"]=anon?"Anonymous":"Named";
+  d["Member status"]=memStatus;
+  d["What would bring you back"]=memStatus==="Current member"?"":f["What would bring you back"].value.trim();
   if(!anon){d["Name"]=f["Name"].value.trim()||"(not given)";d["Email"]=f["Email"].value.trim()||"(not given)";
     if(d.Email!=="(not given)")d._replyto=d.Email;}
   d["Overall satisfaction (1-5)"]=state.scales["Overall satisfaction (1-5)"];
