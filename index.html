@@ -212,7 +212,7 @@ footer a{color:var(--cream)}
 
 <script>
 /* ===== EDIT THESE ===== */
-const SUBMIT_TO = "kodastaff@gmail.com"; // responses are emailed here (via FormSubmit)
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwnk4NR-N-Vnm_DBovNzfQFyGKqtmph9SG0iQ0oYs7k6op9_a2zrcxT59GpFlGrR9YB/exec"; // responses go to the "Koda Norman 2026 Member Survey Responses" Google Sheet
 const COACHES = ["Toby Johnson","Tyler Sharbutt","Bess Mitchell","Brea Willoughby","Charles Baker","Edgar Garcia","EJ Hein","Kait Buteyn","Kyle Smailey","Madison Johnston","Parker Foster","Patty Thompson","Rico Malone","Shae Sharbutt","Tim Wait","Zeth Barron"];
 const AREAS = ["Coaching","Programming / workouts","Class times & schedule","Cleanliness","Equipment","Community & vibe","Communication from the gym","Value for the price"];
 const ASPECTS = ["Technique & form cues","Scaling / modifications","Energy & motivation","Knows my name and goals","Safety","Starts and ends on time","Individual attention","Explains the workout clearly","Pushes me to improve"];
@@ -329,10 +329,9 @@ $("#survey").addEventListener("submit",async e=>{
   const btns=f.querySelectorAll("button[type=submit]");btns.forEach(b=>b.disabled=true);
   $("#status").textContent="Sending…";
   try{
-    const r=await fetch("https://formsubmit.co/ajax/"+SUBMIT_TO,{method:"POST",
-      headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+    const r=await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(d)});
     const j=await r.json().catch(()=>({}));
-    if(!r.ok||j.success==="false"||j.success===false) throw new Error(j.message||"Send failed");
+    if(!r.ok||!j.ok) throw new Error(j.message||"Send failed");
     $("#main").style.display="none";$("#thanks").style.display="block";window.scrollTo(0,0);$("#bar").style.width="100%";
   }catch(err){
     $("#status").textContent="Something went wrong sending your survey. Please try again, or email kodastaff@gmail.com.";
