@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Member Survey | Koda CrossFit Norman</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Koda CrossFit Norman 2026 year-end member survey. Tell us what's working, what isn't, and what you want in 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B3202A;--red-dk:#8C1820;--cream:#F6F0E4;--cream-2:#EDE3D1;--ink:#1F1A17;--mute:#6B6058;--line:#D9CCB6;--card:#FFFDF8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.1;margin:0}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.hero{background:var(--red);color:var(--cream);padding:36px 0 30px;border-bottom:6px solid var(--ink)}
+.brand{font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.18em;font-size:13px;opacity:.9}
+.hero h1{font-size:40px;margin:10px 0 10px}
+.hero p{margin:0;max-width:52ch;opacity:.95}
+.progress{position:sticky;top:0;z-index:5;height:5px;background:var(--cream-2)}
+.progress i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+
+/* sections */
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 18px;margin:18px 0}
+.sec-n{font-family:Oswald,sans-serif;color:var(--red);font-size:14px;letter-spacing:.14em}
+section.card h2{font-size:26px;margin:2px 0 4px}
+.sec-sub{color:var(--mute);font-size:14px;margin:0 0 6px}
+.q{margin-top:22px}
+.q>label,.q>.ql{display:block;font-weight:600;margin-bottom:8px}
+.hint{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.req{color:var(--red)}
+textarea,input[type=text],input[type=email],select{width:100%;font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(179,32,42,.15)}
+
+/* scales */
+.scale{display:flex;gap:6px}
+.scale button{flex:1;min-width:0;padding:11px 0;border:1.5px solid var(--line);background:#fff;border-radius:9px;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.scale button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.scale.nps{gap:4px}.scale.nps button{padding:10px 0;font-size:14px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:5px}
+.area{display:grid;grid-template-columns:1fr;gap:6px;padding:12px 0;border-top:1px dashed var(--line)}
+.area:first-of-type{border-top:0}
+.area span{font-size:15px}
+.area .scale button{padding:8px 0;font-size:14px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:500 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.chip.red[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.counter{font-size:13px;color:var(--mute);margin-top:6px}
+.reasons{display:grid;gap:10px;margin-top:12px}
+.reasons label{font-size:14px;font-weight:600}
+.reasons label b{color:var(--red)}
+
+/* picker */
+.picker{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:14px}
+.picker .mini{font-size:13px;font-weight:600;margin:12px 0 6px}
+.btn-add{margin-top:14px;width:100%;padding:11px;border-radius:10px;border:1.5px dashed var(--red);background:transparent;color:var(--red);font:600 15px Inter,sans-serif;cursor:pointer}
+.picks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.picks li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:10px 12px;font-size:14px}
+.picks li button{border:0;background:none;color:var(--mute);font-size:20px;line-height:1;cursor:pointer}
+.err{color:var(--red);font-size:13px;margin-top:6px;min-height:1em}
+
+/* checks */
+.checks{display:grid;gap:8px}
+.checks label{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;cursor:pointer}
+.checks input{accent-color:var(--red);width:18px;height:18px;margin:0}
+.two{display:grid;gap:12px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}.checks.cols{grid-template-columns:1fr 1fr}}
+
+/* submit */
+.submit{padding:8px 0 50px;text-align:center}
+.btn{display:block;width:100%;padding:15px;border-radius:12px;font:700 18px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:2px solid var(--red)}
+.btn.primary{background:var(--red);color:var(--cream)}
+.btn.primary:hover{background:var(--red-dk)}
+.btn.ghost{background:transparent;color:var(--red);margin-top:10px}
+.btn:disabled{opacity:.6;cursor:wait}
+.fine{color:var(--mute);font-size:13px;margin-top:12px}
+.status{margin-top:14px;font-weight:600}
+.thanks{display:none;text-align:center;padding:60px 18px}
+.thanks h2{font-size:34px;color:var(--red);margin-bottom:10px}
+footer{background:var(--ink);color:var(--cream-2);text-align:center;font-size:13px;padding:22px 16px}
+footer a{color:var(--cream)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">KODA CROSSFIT NORMAN · KXN</div>
+    <h1>2026 Member Survey</h1>
+    <p>Tell us what's working, what isn't, and what you want in 2027. It takes about 5 minutes, almost everything is optional, and you can submit anonymously.</p>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+<noscript><div class="wrap"><p style="background:#fff;border:1px solid var(--line);padding:14px;border-radius:10px;margin-top:16px">This survey needs JavaScript. Email <b>kodastaff@gmail.com</b> and we'll send you the questions.</p></div></noscript>
+
+<main class="wrap" id="main">
+<form id="survey" novalidate>
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+<!-- 1 -->
+<section class="card">
+  <div class="sec-n">01</div><h2>Your Experience</h2>
+  <div class="q">
+    <div class="ql">Overall, how satisfied are you with Koda? <span class="req">*</span></div>
+    <div class="scale" data-name="Overall satisfaction (1-5)" data-min="1" data-max="5" data-required></div>
+    <div class="ends"><span>Not satisfied</span><span>Extremely satisfied</span></div>
+    <div class="err" id="err-sat"></div>
+  </div>
+  <div class="q">
+    <div class="ql">How likely are you to recommend Koda to a friend?</div>
+    <div class="scale nps" data-name="Likely to recommend (0-10)" data-min="0" data-max="10"></div>
+    <div class="ends"><span>Not likely</span><span>Extremely likely</span></div>
+  </div>
+  <div class="q">
+    <div class="ql">How are we doing in each area? <span class="hint">1 = needs work · 5 = excellent · skip any you don't have an opinion on</span></div>
+    <div id="areas"></div>
+  </div>
+  <div class="q"><label for="fav">What's your favorite part of the Koda experience?</label><textarea id="fav" name="Favorite part"></textarea></div>
+  <div class="q"><label for="well">What's one thing Koda does exceptionally well?</label><textarea id="well" name="Does exceptionally well"></textarea></div>
+  <div class="q"><label for="chg">If you could change one thing, what would it be?</label><textarea id="chg" name="One thing to change"></textarea></div>
+</section>
+
+<!-- 2 -->
+<section class="card">
+  <div class="sec-n">02</div><h2>Equipment + Facility</h2>
+  <div class="q"><label for="eq">What equipment would you most like us to get or upgrade?</label><textarea id="eq" name="Equipment to get or upgrade"></textarea></div>
+  <div class="q"><label for="fac">What facility improvements would you most like to see?</label><textarea id="fac" name="Facility improvements" placeholder="Bathrooms, locker area, parking, music, temperature, layout…"></textarea></div>
+</section>
+
+<!-- 3 -->
+<section class="card">
+  <div class="sec-n">03</div><h2>Coaching + Classes</h2>
+  <div class="q">
+    <div class="ql">What matters most to you in a coach? <span class="hint">Pick all that apply</span></div>
+    <div class="chips" id="aspects" data-name="Coaching aspects that matter most"></div>
+  </div>
+  <div class="q">
+    <div class="ql">Who are your top coaches? <span class="hint">Tap up to 5. Tell us why if you'd like, and we'll pass the shout-out along.</span></div>
+    <div class="chips" id="topCoaches"></div>
+    <div class="counter" id="topCount">0 of 5 picked</div>
+    <div class="reasons" id="topReasons"></div>
+  </div>
+  <div class="q">
+    <div class="ql">Is there a coach you think could improve? <span class="hint">Optional. Tap a name to leave honest, constructive feedback. Only ownership sees this.</span></div>
+    <div class="chips" id="impCoaches"></div>
+    <div class="reasons" id="impReasons"></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="card">
+  <div class="sec-n">04</div><h2>Classes + Programs</h2>
+  <div class="q"><label for="add">Any programs or class times you'd like us to add?</label><textarea id="add" name="Programs or times to add"></textarea></div>
+  <div class="q">
+    <div class="ql">Build your ideal schedule <span class="hint">Pick a program, then the days and times you'd actually come. Add as many as you like.</span></div>
+    <div class="picker">
+      <select id="pProg" aria-label="Program"><option value="">Choose a program…</option></select>
+      <input type="text" id="pOther" placeholder="What program?" style="display:none;margin-top:8px">
+      <div class="mini">Days</div><div class="chips" id="pDays"></div>
+      <div class="mini">Times</div><div class="chips" id="pTimes"></div>
+      <button type="button" class="btn-add" id="pAdd">+ Add to my schedule</button>
+      <div class="err" id="pErr"></div>
+      <ul class="picks" id="picks"></ul>
+    </div>
+  </div>
+  <div class="q"><label for="sched">Anything else about classes or the schedule?</label><textarea id="sched" name="Other class or schedule comments"></textarea></div>
+</section>
+
+<!-- 5 -->
+<section class="card">
+  <div class="sec-n">05</div><h2>About You</h2>
+  <div class="q">
+    <div class="ql">How long have you been a Koda member?</div>
+    <div class="checks cols" id="tenure"></div>
+  </div>
+  <div class="q">
+    <div class="ql">Which classes do you usually take? <span class="hint">Pick all that apply</span></div>
+    <div class="checks cols" id="usual"></div>
+  </div>
+  <div class="q"><label for="else">Anything else you want us to know?</label><textarea id="else" name="Anything else"></textarea></div>
+  <div class="q two">
+    <div><label for="nm" style="font-weight:600;display:block;margin-bottom:8px">Name <span class="hint" style="display:inline">(optional)</span></label><input type="text" id="nm" name="Name" autocomplete="name"></div>
+    <div><label for="em" style="font-weight:600;display:block;margin-bottom:8px">Email <span class="hint" style="display:inline">(optional)</span></label><input type="email" id="em" name="Email" autocomplete="email"></div>
+  </div>
+</section>
+
+<div class="submit">
+  <button type="submit" class="btn primary" data-mode="named">Submit my survey</button>
+  <button type="submit" class="btn ghost" data-mode="anon">Submit anonymously</button>
+  <p class="fine">"Submit anonymously" removes your name and email even if you typed them in.</p>
+  <div class="status" id="status" role="status"></div>
+</div>
+</form>
+</main>
+
+<div class="thanks wrap" id="thanks">
+  <h2>Thank you!</h2>
+  <p>Your feedback goes straight to the Koda team and helps shape 2027. See you in class.</p>
+</div>
+
+<footer>Koda CrossFit Norman · Norman, OK · <a href="https://www.instagram.com/kodacfnorman/">@kodacfnorman</a><br>Questions? kodastaff@gmail.com</footer>
+
+<script>
+/* ===== EDIT THESE ===== */
+const SUBMIT_TO = "kodastaff@gmail.com"; // responses are emailed here (via FormSubmit)
+const COACHES = ["Toby Johnson","Tyler Sharbutt","Zeth Barron","Tim Wait","Parker Foster","Kait Buteyn","Shae","Casey McCallister"];
+const AREAS = ["Coaching","Programming / workouts","Class times & schedule","Cleanliness","Equipment","Community & vibe","Communication from the gym","Value for the price"];
+const ASPECTS = ["Technique & form cues","Scaling / modifications","Energy & motivation","Knows my name and goals","Safety","Starts and ends on time","Individual attention","Explains the workout clearly","Pushes me to improve"];
+const PROGRAMS = ["CrossFit","Beginners / Foundations","Longevity","Hyrox","Women's Strength","KodaFit","Saturday Men's Workout","Open Gym","Kids / JACKED","Koda Kids","Gymnastics / Skills","Mobility / Recovery","Endurance / Running","Other"];
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const TIMES = ["5:30 AM","6:30 AM","7:00 AM","8:30 AM","10:00 AM","11:00 AM","Noon","3:30 PM","4:30 PM","5:30 PM","6:30 PM","7:30 PM"];
+const TENURE = ["Less than 3 months","3–12 months","1–2 years","2–5 years","5+ years"];
+const USUAL = ["CrossFit","Beginners","Longevity","Hyrox","Women's Strength","KodaFit","Saturday Men's Workout","Open Gym","Kids / JACKED (my child)","Koda Kids (my child)"];
+/* ====================== */
+
+const $ = s => document.querySelector(s);
+const state = {scales:{}, areas:{}, aspects:new Set(), top:new Set(), imp:new Set(), picks:[]};
+
+function mkScale(el, key, min, max, store){
+  for(let n=min;n<=max;n++){
+    const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-pressed","false");
+    b.onclick=()=>{const on=store[key]===n;store[key]=on?undefined:n;
+      el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(!on&&+x.textContent===n)));tick();};
+    el.appendChild(b);
+  }
+}
+document.querySelectorAll(".scale[data-name]").forEach(el=>mkScale(el,el.dataset.name,+el.dataset.min,+el.dataset.max,state.scales));
+AREAS.forEach(a=>{const row=document.createElement("div");row.className="area";
+  row.innerHTML=`<span>${a}</span>`;const s=document.createElement("div");s.className="scale";row.appendChild(s);
+  mkScale(s,a,1,5,state.areas);$("#areas").appendChild(row);});
+
+function chip(text, cls){const b=document.createElement("button");b.type="button";b.className="chip"+(cls?" "+cls:"");b.textContent=text;b.setAttribute("aria-pressed","false");return b;}
+function toggle(b,set,val){set.has(val)?set.delete(val):set.add(val);b.setAttribute("aria-pressed",String(set.has(val)));}
+
+ASPECTS.forEach(a=>{const b=chip(a);b.onclick=()=>{toggle(b,state.aspects,a);tick();};$("#aspects").appendChild(b);});
+
+function coachPicker(wrapSel, reasonsSel, set, max, label, cls){
+  const wrap=$(wrapSel), reasons=$(reasonsSel), btns=[];
+  COACHES.forEach(c=>{const b=chip(c,cls);btns.push(b);b.onclick=()=>{toggle(b,set,c);render();tick();};wrap.appendChild(b);});
+  function render(){
+    if(max){btns.forEach(b=>b.disabled=!set.has(b.textContent)&&set.size>=max);$("#topCount").textContent=`${set.size} of ${max} picked`;}
+    const keep={};reasons.querySelectorAll("textarea").forEach(t=>keep[t.dataset.coach]=t.value);reasons.innerHTML="";
+    [...set].forEach(c=>{const id=(wrapSel+c).replace(/\W/g,"");
+      const l=document.createElement("label");l.htmlFor=id;l.innerHTML=`${label} <b>${c}</b>`;
+      const t=document.createElement("textarea");t.id=id;t.dataset.coach=c;t.value=keep[c]||"";t.style.minHeight="64px";
+      t.placeholder=max?"What makes them great? (optional)":"What could they do better? (optional)";
+      const d=document.createElement("div");d.append(l,t);reasons.appendChild(d);});
+  }
+}
+coachPicker("#topCoaches","#topReasons",state.top,5,"Why","red");
+coachPicker("#impCoaches","#impReasons",state.imp,0,"Feedback for","");
+
+PROGRAMS.forEach(p=>$("#pProg").add(new Option(p,p)));
+$("#pProg").onchange=e=>{$("#pOther").style.display=e.target.value==="Other"?"block":"none";};
+const pDays=new Set(), pTimes=new Set();
+DAYS.forEach(d=>{const b=chip(d,"red");b.onclick=()=>toggle(b,pDays,d);$("#pDays").appendChild(b);});
+TIMES.forEach(t=>{const b=chip(t,"red");b.onclick=()=>toggle(b,pTimes,t);$("#pTimes").appendChild(b);});
+$("#pAdd").onclick=()=>{
+  let prog=$("#pProg").value; if(prog==="Other") prog=$("#pOther").value.trim()?("Other: "+$("#pOther").value.trim()):"";
+  if(!prog){$("#pErr").textContent="Choose a program first.";return;}
+  if(!pDays.size||!pTimes.size){$("#pErr").textContent="Pick at least one day and one time.";return;}
+  $("#pErr").textContent="";
+  state.picks.push({prog,days:DAYS.filter(d=>pDays.has(d)),times:TIMES.filter(t=>pTimes.has(t))});
+  pDays.clear();pTimes.clear();document.querySelectorAll("#pDays .chip,#pTimes .chip").forEach(b=>b.setAttribute("aria-pressed","false"));
+  $("#pProg").value="";$("#pOther").value="";$("#pOther").style.display="none";renderPicks();tick();
+};
+function renderPicks(){const ul=$("#picks");ul.innerHTML="";
+  state.picks.forEach((p,i)=>{const li=document.createElement("li");
+    li.innerHTML=`<div><b>${p.prog}</b><br>${p.days.join(", ")} · ${p.times.join(", ")}</div>`;
+    const x=document.createElement("button");x.type="button";x.setAttribute("aria-label","Remove");x.textContent="×";
+    x.onclick=()=>{state.picks.splice(i,1);renderPicks();tick();};li.appendChild(x);ul.appendChild(li);});}
+
+function checks(sel,opts,name,type){opts.forEach(o=>{const l=document.createElement("label");
+  l.innerHTML=`<input type="${type}" name="${name}" value="${o}"> ${o}`;$(sel).appendChild(l);});}
+checks("#tenure",TENURE,"Membership length","radio");
+checks("#usual",USUAL,"Classes usually taken","checkbox");
+
+/* progress bar */
+function tick(){
+  const form=$("#survey");let total=0,done=0;
+  form.querySelectorAll("textarea:not(.reasons textarea)").forEach(t=>{total++;if(t.value.trim())done++;});
+  total+=2;done+=(state.scales["Overall satisfaction (1-5)"]?1:0)+(state.scales["Likely to recommend (0-10)"]!==undefined?1:0);
+  total+=1;if(Object.values(state.areas).some(v=>v))done++;
+  total+=3;if(state.aspects.size)done++;if(state.top.size)done++;if(state.picks.length)done++;
+  total+=2;if(form.querySelector("#tenure input:checked"))done++;if(form.querySelector("#usual input:checked"))done++;
+  $("#bar").style.width=Math.round(done/total*100)+"%";
+}
+document.addEventListener("input",tick);document.addEventListener("change",tick);
+
+/* submit */
+let mode="named";
+document.querySelectorAll("button[type=submit]").forEach(b=>b.addEventListener("click",()=>mode=b.dataset.mode));
+$("#survey").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target;
+  if(f._honey.value) return;
+  if(!state.scales["Overall satisfaction (1-5)"]){$("#err-sat").textContent="Please rate your overall satisfaction.";
+    $("#err-sat").scrollIntoView({behavior:"smooth",block:"center"});return;}
+  $("#err-sat").textContent="";
+  const anon=mode==="anon";
+  const d={_subject:"Koda Norman Member Survey"+(anon?" (anonymous)":""),_template:"table",_captcha:"false"};
+  d["Submitted as"]=anon?"Anonymous":"Named";
+  if(!anon){d["Name"]=f["Name"].value.trim()||"(not given)";d["Email"]=f["Email"].value.trim()||"(not given)";
+    if(d.Email!=="(not given)")d._replyto=d.Email;}
+  d["Overall satisfaction (1-5)"]=state.scales["Overall satisfaction (1-5)"];
+  d["Likely to recommend (0-10)"]=state.scales["Likely to recommend (0-10)"]??"";
+  AREAS.forEach(a=>d["Rating: "+a]=state.areas[a]??"");
+  ["Favorite part","Does exceptionally well","One thing to change","Equipment to get or upgrade","Facility improvements",
+   "Programs or times to add","Other class or schedule comments","Anything else"].forEach(n=>d[n]=f[n].value.trim());
+  d["Coaching aspects that matter most"]=[...state.aspects].join("; ");
+  d["Top coaches"]=[...state.top].join("; ");
+  document.querySelectorAll("#topReasons textarea").forEach(t=>d["Why "+t.dataset.coach]=t.value.trim());
+  d["Coaches to improve"]=[...state.imp].join("; ");
+  document.querySelectorAll("#impReasons textarea").forEach(t=>d["Feedback for "+t.dataset.coach]=t.value.trim());
+  d["Ideal schedule"]=state.picks.map(p=>`${p.prog}: ${p.days.join("/")} @ ${p.times.join(", ")}`).join(" | ");
+  d["Membership length"]=(f.querySelector("#tenure input:checked")||{}).value||"";
+  d["Classes usually taken"]=[...f.querySelectorAll("#usual input:checked")].map(i=>i.value).join("; ");
+
+  const btns=f.querySelectorAll("button[type=submit]");btns.forEach(b=>b.disabled=true);
+  $("#status").textContent="Sending…";
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/"+SUBMIT_TO,{method:"POST",
+      headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==="false"||j.success===false) throw new Error(j.message||"Send failed");
+    $("#main").style.display="none";$("#thanks").style.display="block";window.scrollTo(0,0);$("#bar").style.width="100%";
+  }catch(err){
+    $("#status").textContent="Something went wrong sending your survey. Please try again, or email kodastaff@gmail.com.";
+    btns.forEach(b=>b.disabled=false);
+  }
+});
+tick();
+</script>
+</body>
+</html>
